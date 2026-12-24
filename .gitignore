@@ -1,0 +1,4 @@
+*.tmp
+*.tmp.*
+web/posters/
+__pycache__/
