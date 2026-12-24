@@ -1,4 +1,4 @@
-"""Cache the poster files referenced by the local Top 100 snapshot."""
+"""Cache the poster files referenced by the local Top 250 snapshot."""
 import json
 import time
 from pathlib import Path

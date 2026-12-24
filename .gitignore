@@ -1,4 +1,10 @@
+.tmdb-token*
+.env*
 *.tmp
 *.tmp.*
 web/posters/
 __pycache__/
+/.wrangler/
+/.movielife/
+.dev.vars*
+/node_modules/
