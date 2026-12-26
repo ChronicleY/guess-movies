@@ -28,6 +28,19 @@ test('only a fixed TMDB image origin is reachable',async t=>{
   assert.equal((await get('/api/image/https://example.test/x.jpg')).status,400)
 })
 
+test('search and image requests stop at upstream redirects',async t=>{
+  t.mock.method(globalThis,'fetch',async (_,options)=>{
+    assert.equal(options.redirect,'manual')
+    return Response.redirect('https://example.test/other',302)
+  })
+  for(const path of ['/api/search?q=test','/api/image/film.jpg']){
+    const response=await get(path)
+    assert.equal(response.status,502)
+    assert.equal((await response.json()).status,302)
+    assert.equal(response.headers.get('location'),null)
+  }
+})
+
 test('missing credentials, rate limits and invalid requests fail closed',async()=>{
   assert.deepEqual(await (await get('/api/status',{})).json(),{configured:false})
   assert.equal((await get('/api/search?q=test',{SEARCH_LIMIT:limit})).status,503)

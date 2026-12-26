@@ -15,8 +15,8 @@ async function search(url, token) {
   const headers = {Accept:'application/json'}
   if (/^[a-f0-9]{32}$/i.test(token)) endpoint.searchParams.set('api_key', token)
   else headers.Authorization = 'Bearer ' + token
-  const response = await fetch(endpoint, {headers, redirect:'error'})
-  if (!response.ok) return json({error:[401,403].includes(response.status)?'auth':'upstream'}, 502)
+  const response = await fetch(endpoint, {headers, redirect:'manual'})
+  if (!response.ok) return json({error:[401,403].includes(response.status)?'auth':'upstream',status:response.status}, 502)
   const data = await response.json()
   const items = data.results.filter(m=>!m.adult && poster.test(m.poster_path))
     .map(m=>({title:m.title, year:(m.release_date || '').slice(0,4), file:m.poster_path}))
@@ -25,9 +25,9 @@ async function search(url, token) {
 
 async function image(file) {
   if (!poster.test(file)) return json({},400)
-  const response = await fetch('https://image.tmdb.org/t/p/w500'+file,{redirect:'error'})
+  const response = await fetch('https://image.tmdb.org/t/p/w500'+file,{redirect:'manual'})
   if (!response.ok || !response.headers.get('content-type')?.startsWith('image/jpeg'))
-    return json({},502)
+    return json({error:'image',status:response.status},502)
   return new Response(response.body,{headers:{
     'Content-Type':'image/jpeg', 'Cache-Control':'public, max-age=86400',
     'X-Content-Type-Options':'nosniff'
