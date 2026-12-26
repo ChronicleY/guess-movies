@@ -1,6 +1,6 @@
 # MovieLife · 我的电影生涯
 
-**[打开 MovieLife，在线试玩](https://movielife.auski3507013628.workers.dev/)** · 无需登录
+**[打开 MovieLife，在线试玩](https://movielife.chronicley.workers.dev/)** · 无需登录
 
 哪部电影让你入坑？哪一部你百看不厌？用一张海报墙分享你的答案，或给自己 30 秒，看看你能认出多少部电影。
 
@@ -48,7 +48,7 @@ python server.py
 
 ## 部署到 Cloudflare Workers
 
-[在线版](https://movielife.auski3507013628.workers.dev/) 由 Cloudflare Workers 和 [Static Assets](https://developers.cloudflare.com/workers/static-assets/) 托管。[Worker](worker.mjs) 处理在线搜索和海报请求，[Wrangler 配置](wrangler.jsonc) 指定静态资源目录和接口限流规则。推送到 GitHub 不会自动部署。
+[在线版](https://movielife.chronicley.workers.dev/) 由 Cloudflare Workers 和 [Static Assets](https://developers.cloudflare.com/workers/static-assets/) 托管。[Worker](worker.mjs) 处理在线搜索和海报请求，[Wrangler 配置](wrangler.jsonc) 指定静态资源目录和接口限流规则。推送到 GitHub 不会自动部署。
 
 ### 仅本地验证
 
